@@ -1,4 +1,4 @@
-import User from '../social-login.model.js';
+// import User from '../social-login.model.js';
 import GoogleStrategy from './strategies/google.js';
 import FacebookStrategy from './strategies/facebook.js';
 // import TwitterStrategy from './strategies/twitter.js';
@@ -6,6 +6,7 @@ import GithubStrategy from './strategies/github.js';
 import MicrosoftStrategy from './strategies/microsoft.js';
 import AppleStrategy from './strategies/apple.js';
 import DiscordStrategy from './strategies/discord.js';
+import UserModel from '../../auth/auth.model.js';
 
 export default (passport) => {
 
@@ -33,7 +34,7 @@ export default (passport) => {
     passport.serializeUser((user, done) => done(null, user.id));
     passport.deserializeUser(async (id, done) => {
         try {
-            const user = await User.findById(id);
+            const user = await UserModel.findById(id);
             done(null, user);
         } catch (err) {
             done(err, null);

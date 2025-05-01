@@ -1,6 +1,6 @@
 import OAuth from 'oauth';
 import jwt from 'jsonwebtoken';
-import { findOrCreateSocialUser } from '../../social-login.utils.js';
+import { findOrCreateUserModel } from '../../social-login.utils.js';
 import config from '../../../../../../config/index.js';
 
 // Ensure BASE_URL doesn't have a trailing slash
@@ -8,7 +8,7 @@ const BASE_URL = process.env.BASE_URL.endsWith('/')
     ? process.env.BASE_URL.slice(0, -1)
     : process.env.BASE_URL;
 
-const CALLBACK_URL = `${BASE_URL}/api/v1/auth-social/twitter/callback`;
+const CALLBACK_URL = `${BASE_URL}/auth-social/twitter/callback`;
 
 // Manual OAuth1.0a implementation with error handling
 const oauth = new OAuth.OAuth(
@@ -137,7 +137,7 @@ export const twitterAuth = {
                                     [{ value: profile.profile_image_url_https }] : []
                             };
 
-                            const user = await findOrCreateSocialUser({
+                            const user = await findOrCreateUserModel({
                                 ...twitterProfile,
                                 email: profile.email || null
                             }, 'twitter');

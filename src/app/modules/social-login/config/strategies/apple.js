@@ -1,5 +1,5 @@
 import AppleStrategy from 'passport-apple';
-import { findOrCreateSocialUser } from '../../social-login.utils.js';
+import { findOrCreateUserModel } from '../../social-login.utils.js';
 
 
 const strategy = new AppleStrategy({
@@ -13,7 +13,7 @@ const strategy = new AppleStrategy({
     async (accessToken, refreshToken, idToken, profile, done) => {
         console.log("profile: apple: ", profile);
         try {
-            const user = await findOrCreateSocialUser(profile, 'apple');
+            const user = await findOrCreateUserModel(profile, 'apple');
             return done(null, user);
         } catch (err) {
             return done(err, null);

@@ -52,6 +52,7 @@ router.get(
     (req, res) => sendTokenResponse(req.user, res)
 );
 
+// Twitter
 router.get('/twitter', twitterAuth.authenticate);
 router.get('/twitter/callback', twitterAuth.callback);
 
@@ -105,4 +106,4 @@ router.get('/logout', (req, res) => {
     return res.status(200).send({ msg: 'Logged out' });
 });
 
-export default router;
+export const socialLoginRotes = router;

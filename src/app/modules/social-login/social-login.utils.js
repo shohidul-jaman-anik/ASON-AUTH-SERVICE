@@ -1,8 +1,8 @@
-import SocialUser from "./social-login.model.js";
-async function findOrCreateSocialUser(profile, provider) {
+import UserModel from "../auth/auth.model.js";
+async function findOrCreateUserModel(profile, provider) {
     try {
         // 1. First check by provider ID
-        let user = await SocialUser.findOne({
+        let user = await UserModel.findOne({
             provider: provider,
             providerId: profile.id
         });
@@ -12,7 +12,7 @@ async function findOrCreateSocialUser(profile, provider) {
         // 2. Check by email if exists in profile
         const email = profile.emails?.[0]?.value;
         if (email) {
-            user = await SocialUser.findOne({
+            user = await UserModel.findOne({
                 email: email,
                 provider: provider
             });
@@ -24,7 +24,7 @@ async function findOrCreateSocialUser(profile, provider) {
             }
         }
         // 3. Create new social user with required fields
-        return await SocialUser.create({
+        return await UserModel.create({
             provider: provider,
             providerId: profile.id || "some",
             email: email || `${provider}_${profile.id}@social.user`, // Fallback email
@@ -46,7 +46,7 @@ async function getUser(req, res, next) {
             return res.status(501).send({ error: 'Require Id' });
         }
 
-        const user = await SocialUser.findOne({ providerId: userId });
+        const user = await UserModel.findOne({ providerId: userId });
 
         if (!user) {
             return res
@@ -76,7 +76,7 @@ async function getUserByEmail(req, res, next) {
             return res.status(501).send({ error: 'Require Id' });
         }
 
-        const user = await SocialUser.findOne({ email: userEmail });
+        const user = await UserModel.findOne({ email: userEmail });
 
         if (!user) {
             return res
@@ -97,4 +97,4 @@ async function getUserByEmail(req, res, next) {
     }
 };
 
-export { findOrCreateSocialUser, getUser, getUserByEmail }; 
+export { findOrCreateUserModel, getUser, getUserByEmail }; 
